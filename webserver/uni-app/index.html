@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>语音故事制作</title>
+    <style>
+      html, body, #app { height: 100%; }
+      body { margin:0; background:#0e1420; color:#f4f4f4; font-family: ui-sans-serif, system-ui, -apple-system; }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      (function(){
+        if (typeof window !== 'undefined' && !window.uni) {
+          var w = window
+          function parseHash() {
+            var h = w.location.hash || ''
+            var s = h.charAt(0)==='#' ? h.slice(1) : h
+            var parts = s.split('?')
+            var path = parts[0] || '/pages/home/index'
+            var qs = parts[1] || ''
+            var q = {}
+            if (qs) {
+              qs.split('&').forEach(function(p){
+                var kv = p.split('=')
+                var k = kv[0], v = kv[1]
+                if (k) q[k] = decodeURIComponent(v||'')
+              })
+            }
+            return { path: path, query: q }
+          }
+          var uniShim = {
+            getStorageSync: function(key){ try { return w.localStorage.getItem(key) || '' } catch(e){ return '' } },
+            setStorageSync: function(key,val){ try { w.localStorage.setItem(key, typeof val==='string'? val: JSON.stringify(val)) } catch(e){} },
+            setClipboardData: function(opts){ var d=(opts&&opts.data)||''; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(d).then(function(){ opts&&opts.success&&opts.success() }).catch(function(){}) } },
+            showToast: function(o){ try { console.info((o&&o.title)||'') } catch(e){} },
+            navigateTo: function(o){ w.location.hash = '#' + (o&&o.url||'/') },
+            navigateBack: function(){ w.history.back() },
+            switchTab: function(o){ w.location.hash = '#' + (o&&o.url||'/') },
+            reLaunch: function(o){ w.location.hash = '#' + (o&&o.url||'/') },
+            request: function(cfg){
+              var url=cfg.url, method=cfg.method||'GET', data=cfg.data, header=cfg.header||{'Content-Type':'application/json'}, responseType=cfg.responseType, withCredentials=cfg.withCredentials
+              var opts={ method:method, headers:header }
+              if (data) {
+                if (header['Content-Type']==='application/json' && typeof data!=='string' && !(data instanceof FormData)) {
+                  opts.body = JSON.stringify(data)
+                } else { opts.body = data }
+              }
+              if (withCredentials) opts.credentials='include'
+              fetch(url, opts)
+                .then(function(resp){
+                  if (responseType==='arraybuffer') return resp.arrayBuffer().then(function(ab){ return { resp: resp, body: ab } })
+                  return resp.text().then(function(t){ var b=t; try { b=JSON.parse(t) } catch(e){} return { resp: resp, body: b } })
+                })
+                .then(function(pack){
+                  var headers={}
+                  pack.resp.headers.forEach(function(v,k){ headers[k]=v })
+                  cfg.success && cfg.success({ statusCode: pack.resp.status, data: pack.body, header: headers })
+                })
+                .catch(function(err){ cfg.fail && cfg.fail(err) })
+            }
+          }
+          w.uni = uniShim
+          w.getCurrentPages = function(){ var r=parseHash(); return [{ options: r.query }] }
+        }
+      })();
+    </script>
+    <script type="module">
+      import { createApp } from './main.js'
+      const { app } = createApp()
+      app.mount('#app')
+    </script>
+  </body>
+</html>
+

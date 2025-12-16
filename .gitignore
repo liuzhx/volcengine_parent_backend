@@ -1,0 +1,42 @@
+# General
+.DS_Store
+*.log
+*.tmp
+*.swp
+*.bak
+
+# Go build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.a
+*.o
+
+# Common binaries in this repo
+main
+webserver.bin
+ttscli.bin
+tts-cli
+config.json
+# Databases and local state
+*.db
+*.db-shm
+*.db-wal
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+.cache/
+webserver/uni-app/unpackage/
+
+# Archives
+*.zip
+
+# IDE/editor
+.idea/
+.vscode/
+

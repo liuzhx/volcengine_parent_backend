@@ -1,0 +1,14 @@
+{
+  "resources": [
+    {"voice_id": "S_DNUmHxuJ1", "alias": "", "status": "训练成功", "expires_at": "2026/05/03 23:54", "remaining_uses": 7},
+    {"voice_id": "S_LTpmHxuJ1", "alias": "", "status": "训练成功", "expires_at": "2026/05/03 23:54", "remaining_uses": 9},
+    {"voice_id": "S_zBLkHxuJ1", "alias": "", "status": "未上传数据", "expires_at": "2026/05/03 23:54", "remaining_uses": 10},
+    {"voice_id": "S_54QjHxuJ1", "alias": "", "status": "未上传数据", "expires_at": "2026/05/03 23:54", "remaining_uses": 10},
+    {"voice_id": "S_31zjHxuJ1", "alias": "", "status": "未上传数据", "expires_at": "2026/05/03 23:54", "remaining_uses": 10},
+    {"voice_id": "S_PvYeHxuJ1", "alias": "", "status": "未上传数据", "expires_at": "2026/05/03 23:54", "remaining_uses": 10},
+    {"voice_id": "S_TxseHxuJ1", "alias": "", "status": "未上传数据", "expires_at": "2026/05/03 23:54", "remaining_uses": 10},
+    {"voice_id": "S_dKpcHxuJ1", "alias": "", "status": "未上传数据", "expires_at": "2026/05/03 23:54", "remaining_uses": 10},
+    {"voice_id": "S_NgvbHxuJ1", "alias": "", "status": "未上传数据", "expires_at": "2026/05/03 23:54", "remaining_uses": 10},
+    {"voice_id": "S_Zq1bHxuJ1", "alias": "", "status": "未上传数据", "expires_at": "2026/05/03 23:54", "remaining_uses": 10}
+  ]
+}

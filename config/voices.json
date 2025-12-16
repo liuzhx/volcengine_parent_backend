@@ -1,0 +1,20 @@
+{
+  "voices": [
+    {"scene": "通用场景", "name": "Vivi 2.0", "voice_type": "zh_female_vv_uranus_bigtts", "languages": ["中文", "英语"]},
+    {"scene": "通用场景", "name": "小何 2.0", "voice_type": "zh_female_xiaohe_uranus_bigtts", "languages": ["中文"]},
+    {"scene": "通用场景", "name": "云舟 2.0", "voice_type": "zh_male_m191_uranus_bigtts", "languages": ["中文"]},
+    {"scene": "通用场景", "name": "小天 2.0", "voice_type": "zh_male_taocheng_uranus_bigtts", "languages": ["中文"]},
+    {"scene": "有声阅读", "name": "儿童绘本 2.0", "voice_type": "zh_female_xueayi_saturn_bigtts", "languages": ["中文"]},
+    {"scene": "视频配音", "name": "大壹 2.0", "voice_type": "zh_male_dayi_saturn_bigtts", "languages": ["中文"]},
+    {"scene": "视频配音", "name": "黑猫侦探社咪仔 2.0", "voice_type": "zh_female_mizai_saturn_bigtts", "languages": ["中文"]},
+    {"scene": "视频配音", "name": "鸡汤女 2.0", "voice_type": "zh_female_jitangnv_saturn_bigtts", "languages": ["中文"]},
+    {"scene": "视频配音", "name": "魅力女友 2.0", "voice_type": "zh_female_meilinvyou_saturn_bigtts", "languages": ["中文"]},
+    {"scene": "视频配音", "name": "流畅女声 2.0", "voice_type": "zh_female_santongyongns_saturn_bigtts", "languages": ["中文"]},
+    {"scene": "视频配音", "name": "儒雅逸辰 2.0", "voice_type": "zh_male_ruyayichen_saturn_bigtts", "languages": ["中文"]},
+    {"scene": "角色扮演", "name": "可爱女生 2.0", "voice_type": "saturn_zh_female_keainvsheng_tob", "languages": ["中文"]},
+    {"scene": "角色扮演", "name": "调皮公主 2.0", "voice_type": "saturn_zh_female_tiaopigongzhu_tob", "languages": ["中文"]},
+    {"scene": "角色扮演", "name": "爽朗少年 2.0", "voice_type": "saturn_zh_male_shuanglangshaonian_tob", "languages": ["中文"]},
+    {"scene": "角色扮演", "name": "天才同桌 2.0", "voice_type": "saturn_zh_male_tiancaitongzhuo_tob", "languages": ["中文"]},
+    {"scene": "角色扮演", "name": "知性灿灿 2.0", "voice_type": "saturn_zh_female_cancan_tob", "languages": ["中文"]}
+  ]
+}

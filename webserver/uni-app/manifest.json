@@ -1,0 +1,15 @@
+{
+    "name" : "volcengine-parent-uni",
+    "appid" : "__UNI__5B054A7",
+    "description" : "语音故事制作",
+    "versionName" : "0.1.0",
+    "versionCode" : "100",
+    "vueVersion" : "3",
+    "transformPx" : false,
+    "app-plus" : {},
+    "h5" : {
+        "router" : {
+            "mode" : "hash"
+        }
+    }
+}

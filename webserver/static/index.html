@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volcengine 语音合成 Demo</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="authOverlay" style="display:none"></div>
+  <div class="container" id="authPane" style="display:none">
+    <div class="controls">
+      <div class="form-group">
+        <label>邮箱</label>
+        <input id="authEmail" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>密码</label>
+        <input id="authPassword" type="password" placeholder="不少于6位" />
+      </div>
+      <div id="nickWrap" class="form-group" style="display:none">
+        <label>昵称</label>
+        <input id="authNickname" placeholder="例如：爸爸、妈妈或你的名字" />
+      </div>
+      <div class="actions" style="margin-top:8px">
+        <button id="btnLogin" class="btn-secondary">登录</button>
+        <button id="btnRegister" class="btn-primary">注册</button>
+      </div>
+      <div id="authMsg" class="log"></div>
+    </div>
+  </div>
+  <div class="container" id="appRoot" style="display:none">
+    <div class="hero">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <div class="greet" id="heroGreet">晚上好，爸爸！</div>
+          <button id="btnLogoutHero" class="btn-icon" title="退出">退出</button>
+        </div>
+      <div class="card-list">
+        <div class="card">
+          <div>
+            <div class="title">新建故事</div>
+            <div class="pill" id="heroSubtitle">两分钟录音，生成爸爸声</div>
+          </div>
+          <button class="btn-primary" id="btnHeroStart">开始</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="view active" id="view-home">
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <div id="userEmail" class="link-text"></div>
+          <div id="userBalance"></div>
+        </div>
+        <div id="renewNotice" class="pill" style="display:none; margin-top:8px"></div>
+        <div class="form-row pay-box" style="margin-top:8px">
+          <select id="planSelect">
+            <option value="monthly">开通月度套餐（9.9元）</option>
+            <option value="topup">充值余额（按字计费）</option>
+          </select>
+          <input id="topupAmount" type="number" min="1" step="1" placeholder="充值金额（元）" style="width:140px; display:none" />
+          <button id="btnPay" class="btn-secondary">支付</button>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <div class="title">故事库</div>
+          <div class="pill">示例</div>
+        </div>
+        <div class="card-list" id="storyList">
+          <div class="card">
+            <div>
+              <div class="title">三只小猪</div>
+            </div>
+            <button class="btn-icon" data-story="三只小猪从前住在森林里，盖房子迎接风雨。" title="播放">▶</button>
+          </div>
+          <div class="card">
+            <div>
+              <div class="title">西游记·片段</div>
+            </div>
+            <button class="btn-icon" data-story="话说齐天大圣孙悟空，云游四海，翻江倒海，神通广大。" title="播放">▶</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <div style="display:flex; align-items:center; gap:8px">
+            <div class="title">我的作品</div>
+            <div class="pill" id="localCount">0</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px">
+            <button id="btnLocalPrev" class="btn-icon" title="上一个">◀</button>
+            <button id="btnLocalNext" class="btn-icon" title="下一个">▶</button>
+          </div>
+        </div>
+        <div id="localLib" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-capture">
+      <div class="panel mic">
+        <div class="pill">请朗读准备好的文本，不超过两分钟</div>
+        <button id="btnHoldRec" class="mic-btn">按住录音</button>
+        <span id="recTimer" class="log"></span>
+      </div>
+    </div>
+
+    <div class="view" id="view-editor">
+      <div class="controls">
+        <label>声音来源</label>
+        <select id="voiceSource">
+          <option value="preset">系统音色</option>
+          <option value="clone">我的声音</option>
+        </select>
+        <label>选择音色</label>
+        <div id="voicePresetWrap"><select id="voiceSelect"></select></div>
+        <div id="voiceCloneWrap" style="display:none"><select id="voiceCloneSelect"></select></div>
+        <div class="slider">
+          <label>语速 <span id="speedVal">1.0x</span></label>
+          <input type="range" id="speed" min="0.5" max="2.0" step="0.1" value="1.0">
+        </div>
+      </div>
+      <div class="editor">
+        <textarea id="text" rows="8" placeholder="输入一段《西游记》或选择下方快捷话题"></textarea>
+        <div class="chars"><span id="charCount">0</span> chars</div>
+      </div>
+      <div class="chips">
+        <span class="chip" data-type="bedtime">睡前故事</span>
+        <span class="chip" data-type="adventure">冒险故事</span>
+        <span class="chip" data-type="memories">温暖回忆</span>
+      </div>
+      <div class="actions">
+        <input id="textFile" type="file" accept=".txt,.md" />
+        <button id="btnMagic" class="btn-primary">朗读</button>
+      </div>
+    </div>
+
+    <div class="view" id="view-player">
+      <div class="panel">
+        <div class="cover">正在播放</div>
+        <div class="player" style="margin-top:16px">
+          <audio id="audio" controls></audio>
+          <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px">
+            <div class="pill" id="playerVoice"></div>
+            <div class="pill" id="playerSpeed"></div>
+            <div class="pill" id="playerChars"></div>
+            <div class="pill" id="playerCost"></div>
+          </div>
+          <div class="editor" style="margin-top:12px">
+            <textarea id="playerText" rows="6" readonly></textarea>
+          </div>
+          <div class="actions" style="margin-top:8px">
+            <button class="btn-secondary" id="btnBackToEditor">返回制作</button>
+            <a id="btnDownloadAudio" class="btn-primary" href="#" download="story.wav">下载音频</a>
+            <button class="btn-secondary" id="btnSaveLocal">保存到本地</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="view" id="view-profile">
+      <div class="panel">
+        <div class="title">个人信息</div>
+        <div style="margin-top:8px">邮箱：<span id="profileEmail"></span></div>
+        <div style="margin-top:8px">余额：<span id="profileBalance"></span></div>
+        <div style="margin-top:8px">会员到期：<span id="profilePaidUntil"></span></div>
+        <div style="margin-top:8px">VIP剩余字数：<span id="profileVipQuota"></span></div>
+        <div style="margin-top:8px">自动续费：<span id="profileAutoRenew"></span></div>
+        <div class="form-row" style="margin-top:12px">
+          <input id="profileNickname" placeholder="输入昵称（2-20位中英文或数字）" />
+          <button id="btnProfileSave" class="btn-secondary">保存</button>
+          <button id="btnProfileCancel" class="btn-ghost">取消</button>
+        </div>
+        <div class="form-row" style="margin-top:12px">
+          <button id="btnCancelSub" class="btn-secondary" style="display:none">取消月套餐自动续费</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="bottomNav">
+      <button data-nav="home" class="active">首页</button>
+      <button data-nav="capture">采集</button>
+      <button data-nav="editor">制作</button>
+      <button data-nav="player">播放</button>
+    </div>
+  </div>
+
+  <div class="container" id="clonePane" style="display:none">
+    <div class="controls">
+      <label>复刻资源</label>
+      <select id="cloneResourceSelect"></select>
+      <label>别名</label>
+      <div style="display:flex; gap:8px">
+        <input id="cloneAlias" placeholder="为该资源设置易记名称" />
+        <button id="btnSaveAlias">保存别名</button>
+      </div>
+      <label>Language</label>
+      <select id="cloneLang">
+        <option value="0">中文</option>
+        <option value="1">英文</option>
+      </select>
+      <label>Training Audio</label>
+      <input id="cloneFile" type="file" accept="audio/*" />
+    </div>
+    <div class="actions">
+      <button id="btnUpload">提交训练 (ICL2.0)</button>
+      <button id="btnStatus">查询训练状态</button>
+    </div>
+    <div class="controls" style="margin-top:12px">
+      <label>快速录音</label>
+      <div style="display:flex; gap:8px">
+        <button id="btnStartRec">开始录音（最长2分钟）</button>
+        <button id="btnStopRec" disabled>停止并上传</button>
+        <span id="recTimer" class="log"></span>
+      </div>
+    </div>
+    <pre id="cloneOutput" class="log"></pre>
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    const t = document.getElementById('text');
+    const c = document.getElementById('charCount');
+    t.addEventListener('input', () => c.textContent = t.value.length);
+    c.textContent = t.value.length;
+    const speed = document.getElementById('speed');
+    speed.addEventListener('input', () => document.getElementById('speedVal').textContent = speed.value + 'x');
+    const tabs = document.querySelectorAll('.tab');
+    const ttsContent = document.getElementById('ttsContent');
+    const clonePane = document.getElementById('clonePane');
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.getAttribute('data-tab');
+      if (key === 'clone') { ttsContent.style.display='none'; clonePane.style.display='block'; }
+      else { ttsContent.style.display='block'; clonePane.style.display='none'; }
+    }));
+  </script>
+</body>
+</html>

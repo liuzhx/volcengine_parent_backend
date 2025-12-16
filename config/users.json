@@ -1,0 +1,24 @@
+{
+    "users": [
+        {
+            "email": "liuzhx@foxmail.com",
+            "password_hash": "ad5c3421f91eda38c7678461aa6aea182266fe87ad5b2b41a34dcfa7ef3a3007",
+            "salt": "8bf63099b44f710e8cabed63f540355a",
+            "paid": true,
+            "clone_voice_id": "S_LTpmHxuJ1",
+            "balance_cents": 9996,
+            "consumed_chars": 118,
+            "consumed_cents": 4
+        },
+        {
+            "email": "liu_zhx@163.com",
+            "password_hash": "94a048abc224c2b5ef69b0f94854b4442b3d836b82f6cd2df6e217b7cf387f33",
+            "salt": "ecffe4f612e19041b7faafdd4050f1f6",
+            "paid": false,
+            "clone_voice_id": "",
+            "balance_cents": 5000,
+            "consumed_chars": 0,
+            "consumed_cents": 0
+        }
+    ]
+}

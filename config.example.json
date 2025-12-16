@@ -1,0 +1,19 @@
+{
+  "appid": "YOUR_APPID",
+  "access_token": "YOUR_ACCESS_TOKEN",
+  "voice_type": "S_DNUmHxuJ1",
+  "access_key_id": "YOUR_ACCESS_KEY_ID",
+  "secret_access_key": "YOUR_SECRET_ACCESS_KEY",
+  "cluster": "",
+  "endpoint": "wss://openspeech.bytedance.com/api/v1/tts/ws_binary",
+  "encoding": "m4a",
+  "voice_clone_resource_id": "seed-icl-2.0",
+  "wechat_mchid": "",
+  "wechat_appid": "",
+  "wechat_serial": "",
+  "wechat_private_key_path": "",
+  "wechat_notify_url": "",
+  "wechat_apiv3_key": "",
+  "price_tts_per_10k_cents": 300,
+  "price_clone_per_10k_cents": 300
+}
